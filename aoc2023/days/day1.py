@@ -1,23 +1,39 @@
-def get_first_digit(ls: list[str]) -> int | None:
-    for el in ls:
+def get_first_digit(line: str, with_words: bool = False, reverse: bool = False) -> int | None:
+    normal_words = {
+        "one": 1,
+        "two": 2,
+        "three": 3,
+        "four": 4,
+        "five": 5,
+        "six": 6,
+        "seven": 7,
+        "eight": 8,
+        "nine": 9,
+    }
+
+    reverse_words = {word[::-1]: digit for word, digit in normal_words.items()}
+
+    digit_words = reverse_words if reverse else normal_words
+
+    for i, el in enumerate(line):
         if el.isdigit():
             return int(el)
+        if with_words:
+            for word, digit in digit_words.items():
+                if line.startswith(word, i):
+                    return digit
 
     return None
-
-
-def line_to_num(line: str) -> int:
-    ls = list(line)
-    first_digit = get_first_digit(ls)
-
-    ls.reverse()
-    last_digit = get_first_digit(ls)
-
-    return (first_digit * 10) + last_digit
 
 
 def solution_part1(input: str) -> str:
     good_lines = filter(lambda line: len(line) != 0, iter(input.splitlines()))
 
-    return str(sum(map(line_to_num, good_lines)))
+    return str(sum(map(lambda line: (get_first_digit(line) * 10) + get_first_digit(line[::-1]), good_lines)))
+
+
+def solution_part2(input: str) -> str:
+    good_lines = filter(lambda line: len(line) != 0, iter(input.splitlines()))
+
+    return str(sum(map(lambda line: (get_first_digit(line, True) * 10) + get_first_digit(line[::-1], True, True), good_lines)))
 

@@ -18,7 +18,7 @@ def read_input(day_number: str) -> str:
 def solve_day(day_number: str) -> tuple[str, str]:
     if day_number == "1":
         input = read_input(day_number)
-        return day1.solution_part1(input), ""
+        return day1.solution_part1(input), day1.solution_part2(input)
 
     return "", ""
 
