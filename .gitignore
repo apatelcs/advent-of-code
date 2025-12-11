@@ -1,2 +1,5 @@
 # Input files
 **/input.txt
+
+# Pycache directories
+**/__pycache__
